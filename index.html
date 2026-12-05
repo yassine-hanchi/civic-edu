@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIVIC EDU — مكانة الفرد في أنظمة الحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101D35;--bg2:#172642;--gold:#D6B66E;--tx:#fff;--lt:#F4F6FA;--mut:#b9c3d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9}
+nav{position:sticky;top:0;z-index:9;background:rgba(16,29,53,.92);backdrop-filter:blur(8px);display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid #D6B66E33}
+nav b{color:var(--gold);margin-inline-end:12px;white-space:nowrap}nav a{color:var(--mut);text-decoration:none;padding:2px 10px;white-space:nowrap;font-size:14px;border-radius:20px}nav a:hover{color:var(--gold)}
+section{max-width:1000px;margin:auto;padding:54px 18px}
+h1{font-size:clamp(30px,6vw,52px);margin:.2em 0;line-height:1.4}h2{color:var(--gold);font-size:28px;margin:0 0 14px}
+.hero{text-align:center;padding-top:70px}.hero p{color:var(--mut);max-width:620px;margin:auto}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:none;padding:9px 22px;border-radius:30px;font:inherit;cursor:pointer;text-decoration:none;margin:6px}
+.btn.p{background:var(--gold);color:var(--bg);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:34px}
+.card{background:var(--bg2);border:1px solid #D6B66E33;border-radius:16px;padding:18px}
+.stats .card{text-align:center;color:var(--gold);font-weight:600}
+.scales{font-size:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tri button{all:unset;cursor:pointer;display:block;width:100%}
+.tri .card.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.panel{margin-top:14px;min-height:60px}
+.note{font-size:13px;color:var(--mut);border-inline-start:3px solid var(--gold);padding-inline-start:10px;margin:12px 0}
+details{background:var(--bg2);border-radius:12px;padding:10px 16px;margin:8px 0}summary{cursor:pointer;color:var(--gold);font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--bg2);border-radius:14px;overflow:hidden}th,td{padding:11px;border-bottom:1px solid #ffffff14;text-align:right;font-size:14px;vertical-align:top}th{color:var(--gold)}
+.tw{overflow-x:auto}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;border:1px solid #D6B66E55}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+#chat{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--bg2);border-radius:16px}
+.m{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:15px}.m.u{background:var(--gold);color:var(--bg);align-self:flex-start}.m.b{background:#0d1830;align-self:flex-end;border:1px solid #D6B66E33}
+.row{display:flex;gap:8px;margin-top:10px}input{flex:1;padding:10px 16px;border-radius:30px;border:1px solid #D6B66E55;background:#0d1830;color:#fff;font:inherit}
+.q{margin:14px 0}.q .o{display:block;width:100%;text-align:right;margin:6px 0;padding:10px 14px;background:var(--bg2);color:#fff;border:1px solid #ffffff22;border-radius:12px;font:inherit;cursor:pointer}
+.o.ok{border-color:#4cc38a;background:#16382c}.o.no{border-color:#e5645c;background:#3b1a1d}
+.light{background:var(--lt);color:#101D35}.light h2{color:#101D35}.light .card{background:#fff;border-color:#101D3522}
+footer{text-align:center;color:var(--mut);padding:30px;font-size:13px}
+@media(prefers-reduced-motion:no-preference){.scales{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}}
+
+#cbL{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(145deg,#e4c981,#c9a85a);color:#101D35;display:grid;place-items:center;box-shadow:0 8px 24px #0006;transition:transform .2s;z-index:50}#cbL:hover{transform:scale(1.08)}
+#cbW{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 24px));height:min(620px,calc(100dvh - 130px));background:#F3F5F9;color:#17243B;border-radius:22px;box-shadow:0 20px 50px #0007;display:flex;flex-direction:column;overflow:hidden;z-index:50;opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:.25s}#cbW.on{opacity:1;transform:none;pointer-events:auto}
+#cbH{background:linear-gradient(135deg,#101D35,#1b2f55);color:#fff;padding:14px;display:flex;align-items:center;gap:12px}
+#cbH .ic{width:44px;height:44px;border-radius:12px;background:#D6B66E;color:#101D35;display:grid;place-items:center}
+#cbH .t{flex:1}#cbH b{font-size:15px}#cbB{display:inline-block;font-size:11px;background:#ffffff22;border-radius:20px;padding:0 10px}#cbB i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#D6B66E;margin-inline-start:5px}
+#cbX{width:40px;height:40px;border-radius:10px;border:1px solid #ffffff44;background:none;color:#fff;font-size:20px;cursor:pointer}
+#cbM{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cm{padding:10px 14px;border-radius:16px;max-width:90%;font-size:14.5px;line-height:1.8;background:#fff;box-shadow:0 1px 4px #0001}.cm.a{align-self:flex-start}.cm.u{align-self:flex-end;background:#e7ebf4}.cm.w{background:#fff6e8;border:1px solid #D6B66E88;font-size:12.5px;align-self:flex-start}
+.cm ul{margin:4px 0;padding-inline-start:18px}.cm button{font:inherit;font-size:12px;border:1px solid #D6B66E;background:#fff;border-radius:20px;padding:2px 12px;cursor:pointer;margin-top:6px}
+.ty span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#D6B66E;animation:bn 1s infinite}.ty span:nth-child(2){animation-delay:.2s}.ty span:nth-child(3){animation-delay:.4s}@keyframes bn{50%{transform:translateY(-5px)}}
+#cbS{display:flex;flex-wrap:wrap;gap:7px;padding:8px 12px;max-height:120px;overflow-y:auto;justify-content:center}#cbS button{font:inherit;font-size:12.5px;font-weight:600;background:#fff;color:#17243B;border:1px solid #D6B66E;border-radius:20px;padding:3px 12px;cursor:pointer}#cbS button:hover{background:#fbf3df}
+#cbF{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #0001;align-items:flex-end}
+#cbI{flex:1;resize:none;max-height:90px;border:1px solid #D6B66E;border-radius:18px;padding:9px 14px;font:inherit;background:#fff;color:#17243B}
+#cbG,#cbC{width:44px;height:44px;border-radius:14px;border:0;cursor:pointer;background:linear-gradient(145deg,#e4c981,#c9a85a);color:#101D35;font-size:18px}#cbG:disabled{opacity:.5;cursor:default}#cbC{background:#e7ebf4;font-size:15px}
+</style></head><body>
+<nav><b>CIVIC EDU</b><a href="#home">الرئيسية</a><a href="#intro">مقدمة الدرس</a><a href="#sep">الفصل بين السلطات</a><a href="#fus">دمج السلطات</a><a href="#cmp">المقارنة</a><a href="#vid">الفيديو</a><a href="#bot">CiviBot</a><a href="#quiz">اختبر معلوماتك</a><a href="#end">الخاتمة</a></nav>
+
+<section id="home" class="hero"><div class="scales" aria-hidden="true">⚖️</div>
+<h1>مكانة الفرد في أنظمة الحكم</h1><div style="color:var(--gold)">الفصل بين السلطات ودمج السلطات</div>
+<p>رحلة تعليمية لفهم أنظمة الحكم، واكتشاف دور المؤسسات في حماية حقوق الإنسان وحرياته.</p>
+<a class="btn p" href="#intro">اكتشف الدرس</a><a class="btn" href="#vid">شاهد الفيديو</a><a class="btn" href="#bot">اسأل CiviBot</a>
+<div class="stats"><div class="card">فصلان أساسيان</div><div class="card">فيديو تعليمي</div><div class="card">مساعد ذكي</div><div class="card">اختبارات تفاعلية</div></div></section>
+
+<section id="intro"><h2>مقدمة الدرس</h2>
+<div class="card">تقدّم لنا الأنظمة السياسية صنفين: <b>نظام يقوم على إدماج السلط</b> و<b>نظام يقوم على الفصل بينها</b>. وسنتعرّف في كل منهما على مكانة الفرد.</div>
+<div class="note">المصدر: ملاحظات كراس الدرس المرفوعة (5 صفحات). بعض الأسطر غير واضحة في الصور، وقد وُسمت بعبارة «غير واضح» ولم يتم تخمين محتواها.</div>
+<div class="grid" style="margin-top:12px"><a class="card" href="#fus" style="color:inherit;text-decoration:none"><b style="color:var(--gold)">الفصل الأول</b><br>نظام الحكم القائم على دمج السلطات</a><a class="card" href="#sep" style="color:inherit;text-decoration:none"><b style="color:var(--gold)">الفصل الثاني</b><br>نظام الحكم القائم على الفصل بين السلطات</a></div>
+<div class="note">ملاحظة: ترتيب الفصلين هنا يتبع ترتيب صفحات الكراس (الدمج ثم الفصل).</div></section>
+
+<section id="fus"><h2>الفصل الأول: نظام الحكم القائم على دمج السلطات</h2>
+<div class="card"><b style="color:var(--gold)">التعريف:</b> نظام سياسي يقوم على إسناد مجموع السلطات (التشريعية والتنفيذية والقضائية) إلى شخص واحد أو هيئة واحدة.<br>أمثلة من الكراس: العائلة الحاكمة، رجال الدين، الحاكم (مثال فرعون في مصر).</div>
+<div class="tri grid" id="fusT" style="margin-top:12px"></div><div class="card panel" id="fusP">اضغط على إحدى البطاقات.</div>
+<details><summary>الخصائص</summary>يتميّز النظام بالسلطة المطلقة للحاكم. تجتمع في جهة واحدة وظائف سنّ القوانين وتنفيذها والحكم على أفراد الشعب. (بعض الأسطر غير واضحة في الصورة).</details>
+<details><summary>مكانة الفرد (كما وردت في الكراس)</summary>يُذكر في الكراس أنّ الفرد قد يُعامَل كقربان (أضحية)، أو كعبد يُباع ويُشترى. (سطر أخير عن معاملة الحاكم للفرد غير واضح).</details>
+<details><summary>أمثلة</summary>فرعون في مصر، ولويس الرابع عشر في فرنسا (حسب الكراس: يدّعي الحاكم أن سلطته مستمدة من السماء — السطر غير واضح تمامًا).</details>
+<div class="note">تنبيه: دمج السلطات لا يعني بالضرورة في كل الأنظمة غياب القضاء؛ لكنّ ما ورد في الكراس يخصّ الدمج المطلق في يد شخص أو هيئة واحدة.</div></section>
+
+<section id="sep" class="light"><div style="max-width:1000px;margin:auto"><h2>الفصل الثاني: نظام الحكم القائم على الفصل بين السلطات</h2>
+<div class="card"><b>التعريف:</b> نظام سياسي لا تجتمع فيه السلط في يد شخص أو هيئة واحدة، بل تختص كل سلطة بوظيفة خاصة بها وتتولى إدارتها هيئة مستقلة عن الأخرى، مع إمكانية مراقبة كل واحدة للأخرى. ظهر هذا المبدأ في أوروبا (القرن 18 حسب الكراس) ثم انتشر في العالم الغربي.</div>
+<div class="tri grid" id="sepT" style="margin-top:12px"></div><div class="card panel" id="sepP">اضغط على إحدى السلطات.</div>
+<h3>مكانة الفرد</h3>
+<div class="card">الفرد <b>مواطن</b> يتمتع بصفة المواطنة: له حقوق وعليه واجبات. من حقوقه: الانتخاب، الترشح، التنقل، الملكية، الحياة، حرية التعبير، الشغل، حرية المعتقد، والمحاكمة العادلة. والفرد <b>إنسان</b> يُعامل باحترام، وله قيمة وكرامة محفوظة مهما كان جنسه أو لونه أو دينه.</div></div></section>
+
+<section id="cmp"><h2>مقارنة بين نظامي الحكم</h2><div class="tw"><table>
+<tr><th>المعيار</th><th>دمج السلطات</th><th>الفصل بين السلطات</th></tr>
+<tr><td>تنظيم السلطات</td><td>مجتمعة في شخص أو هيئة واحدة</td><td>موزّعة على ثلاث هيئات مستقلة</td></tr>
+<tr><td>سلطة الحاكم</td><td>مطلقة</td><td>محدودة باختصاص كل سلطة</td></tr>
+<tr><td>الرقابة</td><td>غير مذكورة في الكراس</td><td>يمكن لكل سلطة مراقبة الأخرى</td></tr>
+<tr><td>مكانة الفرد</td><td>قربان / عبد يُباع ويُشترى</td><td>مواطن له حقوق وكرامة محفوظة</td></tr></table></div>
+<div class="note">لم يتناول الكراس بالتفصيل دور البرلمان والحكومة في نظام دمج السلطات (النظام البرلماني)، لذلك لم نضف ما لم يرد في الدرس. أرسل صفحاته إن وُجدت.</div>
+<div class="card" style="margin-top:12px"><b style="color:var(--gold)">الاستنتاج العام:</b> يوفّر النظام القائم على الفصل بين السلط ضمانات أكبر للأفراد الذين يعيشون داخله ويتمتعون بحقوق وحريات، (جزء من الاستنتاج غير واضح في الصورة).</div></section>
+
+<section id="vid"><h2>الفيديو التعليمي</h2><p style="color:var(--mut)">رحلة وثائقية تعليمية تستعرض تطور حقوق الإنسان والتحرر من العبودية والاستبداد، وتشرح الفصل بين السلطات ودمج السلطات ودورهما في حماية حقوق الفرد وحرياته.</p>
+<div class="vid"><div class="ld" id="ld">جارٍ تحميل الفيديو…</div><iframe id="fr" title="من الاستبداد إلى الحرية: مكانة الفرد في أنظمة الحكم" src="https://drive.google.com/file/d/1zQBHWQvLAeKYRkeoiW-2DiPRzIMxP0Ow/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+<div id="vf" style="text-align:center;margin-top:10px"><span style="color:var(--mut);font-size:13px">إن لم يظهر الفيديو، تأكد أن الملف مشارَك لكل من لديه الرابط.</span><br><a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1zQBHWQvLAeKYRkeoiW-2DiPRzIMxP0Ow/view?usp=sharing">مشاهدة الفيديو على Google Drive</a></div>
+<div class="stats"><div class="card">الحرية وحقوق الإنسان</div><div class="card">مقاومة الاستبداد</div><div class="card">أنظمة الحكم</div><div class="card">حماية حقوق الفرد وحرياته</div></div></section>
+
+<section id="bot" class="light"><div style="max-width:1000px;margin:auto;text-align:center"><h2>CiviBot — المساعد المدني الذكي</h2><p>المساعد متاح في الزاوية السفلية اليمنى من كل صفحة.</p><button class="btn p" onclick="openBot()">افتح CiviBot</button></div></section>
+
+<section id="quiz"><h2>اختبر معلوماتك</h2><div id="qz"></div></section>
+
+<section id="end"><h2>الخاتمة</h2><div class="card">تقدّم الأنظمة السياسية صنفين: نظام يقوم على إدماج السلط ونظام يقوم على الفصل بينها. والفصل بين السلط يتيح للفرد مكانة المواطن صاحب الحقوق والكرامة.</div>
+<h3 style="color:var(--gold)">ملخص للمراجعة</h3><div class="card">• الدمج: السلط كلها في يد شخص أو هيئة واحدة، وسلطة الحاكم مطلقة.<br>• الفصل: ثلاث سلط (تشريعية، تنفيذية، قضائية) مستقلة، وتتراقب.<br>• التشريعية تسنّ القوانين باسم الشعب؛ التنفيذية (رئيس الجمهورية + رئيس الحكومة) تنفّذها؛ القضائية تراقب حسن تطبيق القانون وتفصل في النزاعات.<br>• الفرد: مواطن بحقوق وواجبات وكرامة محفوظة.</div></section>
+<footer>CIVIC EDU — مشروع تعليمي للسنة الأولى ثانوي</footer>
+
+<button id="cbL" aria-label="فتح CiviBot" aria-expanded="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r=".6" fill="currentColor"/><circle cx="15" cy="13" r=".6" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></button>
+<div id="cbW" role="dialog" aria-label="CiviBot"><div id="cbH"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r=".6" fill="currentColor"/><circle cx="15" cy="13" r=".6" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></div><div class="t"><b>CiviBot — المساعد المدني الذكي</b><br><span id="cbB"><i></i><span id="cbBt">وضع المعرفة المحلية</span></span></div><button id="cbX" aria-label="إغلاق">✕</button></div>
+<div id="cbM" aria-live="polite"></div><div id="cbS"></div>
+<div id="cbF"><button id="cbG" aria-label="إرسال" disabled>➤</button><textarea id="cbI" rows="1" placeholder="اكتب سؤالك هنا..." aria-label="سؤالك"></textarea><button id="cbC" aria-label="مسح المحادثة" title="مسح المحادثة">🗑</button></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const SEP=[["⚖️","السلطة التشريعية","تسنّ القوانين باسم الشعب الذي انتخب أعضاءها."],["🏛️","السلطة التنفيذية","تنفّذ القوانين الصادرة عن السلطة التشريعية (رئيس الجمهورية + رئيس الحكومة)."],["🔨","السلطة القضائية","تراقب حسن تطبيق القانون الصادر عن السلطة التشريعية وتفصل في النزاعات."]];
+const FUS=[["👑","الحاكم / الهيئة الواحدة","تجتمع فيها السلط الثلاث: سنّ القوانين وتنفيذها والحكم على الأفراد."],["📜","سلطة مطلقة","يتميّز النظام بالسلطة المطلقة للحاكم."],["🧍","الفرد","تُذكر في الكراس صور مثل القربان والعبد الذي يُباع ويُشترى."]];
+function tri(id,pid,data){const w=$(id);data.forEach((d,i)=>{const b=document.createElement("button");b.innerHTML=`<div class="card"><div style="font-size:30px">${d[0]}</div><b>${d[1]}</b></div>`;b.onclick=()=>{w.querySelectorAll(".card").forEach(c=>c.classList.remove("on"));b.firstChild.classList.add("on");$(pid).innerHTML=`<b>${d[1]}</b><br>${d[2]}`};w.appendChild(b)})}
+tri("#sepT","#sepP",SEP);tri("#fusT","#fusP",FUS);
+// video
+const fr=$("#fr");fr.onload=()=>$("#ld").style.display="none";setTimeout(()=>{if($("#ld").style.display!="none")$("#ld").innerHTML="تعذّر التأكد من تحميل الفيديو. استعمل الزر أدناه."},9000);
+// KB
+const KB=[
+{r:"الفصل الأول (دمج السلط)",t:"إدماج السلط نظام سياسي يقوم على إسناد مجموع السلطات إلى شخص واحد أو هيئة واحدة، مثل العائلة الحاكمة أو رجال الدين أو الحاكم كفرعون في مصر. يتميز بالسلطة المطلقة للحاكم."},
+{r:"الفصل الأول (دمج السلط)",t:"في نظام الدمج تجتمع هيئة واحدة أو شخص واحد السلط الثلاث التشريعية والتنفيذية والقضائية أي يتولى تشريع القوانين وتنفيذها والحكم على أفراد الشعب. أمثلة فرعون في مصر ولويس 14 في فرنسا."},
+{r:"الفصل الأول — مكانة الفرد",t:"مكانة الفرد في النظام القائم على دمج السلط: قربان أضحية، وعبد يباع ويشترى. (جزء من السطر الأخير غير واضح في الكراس)."},
+{r:"الفصل الثاني (فصل السلط)",t:"الفصل بين السلط نظام سياسي لا تجتمع فيه السلط في يد شخص أو هيئة واحدة، بل تختص كل سلطة بوظيفة خاصة وتتولى إدارتها هيئة مستقلة عن الأخرى مع إمكانية مراقبة كل واحدة للأخرى. ظهر المبدأ في أوروبا القرن 18 ثم العالم الغربي."},
+{r:"الفصل الثاني — السلطات",t:"السلطة التشريعية تسن القوانين باسم الشعب الذي انتخب أعضاءها. السلطة التنفيذية تنفذ القوانين الصادرة عن التشريعية وهي رئيس الجمهورية ورئيس الحكومة. السلطة القضائية تراقب حسن تطبيق القانون وتفصل في النزاعات."},
+{r:"الفصل الثاني — مكانة الفرد",t:"الفرد مواطن يتمتع بصفة المواطنة، له حقوق وواجبات: حق الانتخاب، الترشح، التنقل، الملكية، الحياة، حرية التعبير، الشغل، حرية المعتقد، المحاكمة العادلة. والفرد إنسان يعامل باحترام له قيمة وكرامة محفوظة مهما كان جنسه أو لونه أو دينه."},
+{r:"الاستنتاج العام",t:"تقدم لنا الأنظمة السياسية صنفين: نظام يقوم على إدماج السلط ونظام يقوم على الفصل بينها. النظام القائم على الفصل يوفر للأفراد ضمانات أكبر لحقوقهم وحرياتهم."}];
+const norm=s=>s.replace(/[\u064B-\u0652ـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ال/g,"").replace(/[^\u0621-\u064Aa-z0-9 ]/g," ");
+function ask(q){const w=norm(q).split(/\s+/).filter(x=>x.length>2);
+ const sc=KB.map(k=>{const n=norm(k.t+" "+k.r);return{k,s:w.reduce((a,x)=>a+(n.includes(x)?1:0),0)}}).sort((a,b)=>b.s-a.s);
+ if(/لخص|ملخص/.test(q))return "ملخص الدرس:\n"+KB.map(k=>"• "+k.r).join("\n")+"\nاسأل عن أي فقرة للتفصيل.";
+ if(!sc[0].s)return "لا تتوفر هذه المعلومة في الدرس المقدم.";
+ return sc.filter(x=>x.s&&x.s>=sc[0].s-0).slice(0,2).map(x=>`📖 ${x.k.r}:\n${x.k.t}`).join("\n\n")}
+
+// Quiz
+const Q=[["ما معنى إدماج السلط؟",["إسناد كل السلطات إلى شخص أو هيئة واحدة","توزيع السلطات على ثلاث هيئات","إلغاء السلطة القضائية فقط"],0,"هذا تعريف الدمج في الكراس."],
+["مَن تسنّ السلطة التشريعية القوانين باسمه؟",["الحاكم","الشعب الذي انتخب أعضاءها","رئيس الحكومة"],1,"تسن القوانين باسم الشعب."],
+["أيّ سلطة تراقب حسن تطبيق القانون وتفصل في النزاعات؟",["التشريعية","التنفيذية","القضائية"],2,"هذه وظيفة السلطة القضائية."],
+["صح أم خطأ: في نظام الفصل تمارس هيئة واحدة السلط الثلاث.",["صح","خطأ"],1,"في الفصل تختص كل سلطة بهيئة مستقلة."],
+["من مكوّنات السلطة التنفيذية حسب الكراس:",["رئيس الجمهورية ورئيس الحكومة","أعضاء البرلمان","القضاة"],0,"ذُكرا في الكراس."],
+["ما مكانة الفرد في نظام الفصل بين السلط؟",["قربان","مواطن له حقوق وكرامة","عبد يباع"],1,"له حقوق وواجبات وكرامة محفوظة."],
+["مثال على حاكم يجمع السلط حسب الكراس:",["فرعون في مصر","رئيس الجمهورية","القاضي"],0,"ورد فرعون في مصر."],
+["أيّ نظام يتيح مراقبة كل سلطة للأخرى؟",["الدمج","الفصل"],1,"المراقبة المتبادلة من خصائص الفصل."]];
+let qi=0,sc=0;
+function showQ(){const z=$("#qz");if(qi>=Q.length){z.innerHTML=`<div class="card"><h3>نتيجتك: ${sc} / ${Q.length}</h3><button class="btn p" id="rs">إعادة الاختبار</button></div>`;$("#rs").onclick=()=>{qi=0;sc=0;showQ()};return}
+const q=Q[qi];z.innerHTML=`<div style="color:var(--mut)">السؤال ${qi+1} من ${Q.length}</div><div style="height:6px;background:#ffffff22;border-radius:4px"><div style="height:6px;width:${qi/Q.length*100}%;background:var(--gold);border-radius:4px"></div></div><div class="q"><b>${q[0]}</b></div><div id="os"></div><div id="fb" class="note" style="display:none"></div><button class="btn p" id="nx" style="display:none">التالي</button>`;
+q[1].forEach((o,i)=>{const b=document.createElement("button");b.className="o";b.textContent=o;b.onclick=()=>{document.querySelectorAll(".o").forEach((x,j)=>{x.disabled=true;if(j==q[2])x.classList.add("ok")});if(i==q[2])sc++;else b.classList.add("no");$("#fb").style.display="block";$("#fb").textContent=(i==q[2]?"إجابة صحيحة. ":"إجابة خاطئة. ")+q[3];$("#nx").style.display="inline-block"};$("#os").appendChild(b)});
+$("#nx").onclick=()=>{qi++;showQ()}}
+showQ();
+
+const SUG=["تعريف الفصل بين السلطات","وظائف السلطات الثلاث","تعريف دمج السلطات","الأمثلة التاريخية","حقوق الفرد","قارن بين النظامين","لخّص الدرس","أعطني سؤال مراجعة"];
+let hist=[],busy=false,connected=false;
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function md(t){let h=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");const L=h.split("\n");let o="",ul=false;L.forEach(l=>{if(/^\s*[•\-\*] /.test(l)){if(!ul){o+="<ul>";ul=true}o+="<li>"+l.replace(/^\s*[•\-\*] /,"")+"</li>"}else{if(ul){o+="</ul>";ul=false}o+=l+"<br>"}});return o+(ul?"</ul>":"")}
+function add(c,t,raw){const d=document.createElement("div");d.className="cm "+c;if(raw)d.innerHTML=t;else d.innerHTML=md(t);$("#cbM").appendChild(d);$("#cbM").scrollTop=1e9;return d}
+function badge(){$("#cbBt").textContent=connected?"وضع المعرفة المفعّل":"وضع المعرفة المحلية"}
+function init(){hist=[];$("#cbM").innerHTML="";add("a","مرحباً بك! أنا CiviBot، مساعدك التعليمي. يمكنني مساعدتك على فهم درس مكانة الفرد في أنظمة الحكم، والإجابة عن أسئلتك، واختبار معلوماتك.");add("w","ملاحظة شفافة: أعمل حالياً في «وضع المعرفة المحلية»، أي أنني أجيب من مقاطع الدرس المعدّة مسبقاً، ولست متصلاً بنموذج GLM. يتطلب الربط خادماً يوفّر المسار POST /api/civibot/chat.")}
+function openBot(o){const on=o===undefined?!$("#cbW").classList.contains("on"):o;$("#cbW").classList.toggle("on",on);$("#cbL").setAttribute("aria-expanded",on);if(on)setTimeout(()=>$("#cbI").focus(),250)}
+$("#cbL").onclick=()=>openBot();$("#cbX").onclick=()=>openBot(false);
+function local(q){if(/اختبرني|سؤال مراجعة|مراجعة/.test(q)){const x=Q[Math.floor(Math.random()*Q.length)];return "سؤال مراجعة:\n**"+x[0]+"**\n"+x[1].map(o=>"• "+o).join("\n")+"\n(اكتب إجابتك، أو جرّب قسم «اختبر معلوماتك» للتصحيح الفوري.)"}
+ if(/قارن|الفرق|مقارنه|مقارنة/.test(q))return "**دمج السلطات:**\n• السلط الثلاث في يد شخص أو هيئة واحدة\n• سلطة الحاكم مطلقة\n• الفرد: قربان أو عبد يُباع ويُشترى (حسب الكراس)\n**الفصل بين السلطات:**\n• ثلاث هيئات مستقلة تتراقب\n• الفرد: مواطن له حقوق وكرامة محفوظة\n📖 المصدر: الفصلان الأول والثاني";
+ if(/^(مرحبا|السلام|اهلا|شكرا)/.test(q.trim()))return "أهلاً بك! اسألني عن درس مكانة الفرد في أنظمة الحكم.";
+ const r=ask(q);return r.startsWith("لا تتوفر")?r+"\nيمكنني مساعدتك في موضوعات الدرس: الفصل بين السلطات، دمج السلطات، وظائف السلطات، حقوق الفرد.":r}
+async function api(q){const c=new AbortController();setTimeout(()=>c.abort(),15000);const r=await fetch("/api/civibot/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,history:hist.slice(-10)}),signal:c.signal});if(!r.ok)throw new Error(r.status);const j=await r.json();if(!j.answer)throw new Error("empty");return j.answer}
+async function send(q){q=(q||"").trim();if(!q||busy)return;busy=true;$("#cbG").disabled=true;add("u",q);$("#cbI").value="";const ty=add("a",'<span class="ty"><span></span><span></span><span></span></span>',true);
+ let ans,failed=false;try{ans=await api(q);connected=true}catch(e){connected=false;failed=true;await new Promise(r=>setTimeout(r,500));ans=local(q)}
+ badge();ty.remove();const d=add("a",ans);hist.push({role:"user",content:q},{role:"assistant",content:ans});
+ if(failed){const b=document.createElement("button");b.textContent="إعادة المحاولة مع الخدمة";b.onclick=()=>{d.remove();hist.splice(-2);send(q)};d.appendChild(b)}
+ busy=false;$("#cbG").disabled=!$("#cbI").value.trim()}
+$("#cbG").onclick=()=>send($("#cbI").value);
+$("#cbI").oninput=e=>{$("#cbG").disabled=busy||!e.target.value.trim();e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,90)+"px"};
+$("#cbI").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("#cbI").value)}};
+$("#cbC").onclick=init;
+SUG.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>send(t);$("#cbS").appendChild(b)});
+init();
+</script></body></html>
